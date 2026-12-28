@@ -1,0 +1,13 @@
+{
+  "name": "axioma",
+  "version": "25.0.0",
+  "private": true,
+  "description": "Checks a decision against a dated record of facts and shows what the decision depends on",
+  "homepage": "https://blacksign.studio/en/lab/axioma/",
+  "repository": "github:blacksignstudio/axioma",
+  "type": "module",
+  "exports": "./js/node.mjs",
+  "engines": { "node": ">=22" },
+  "license": "(MIT AND CC0-1.0 AND OFL-1.1)",
+  "scripts": { "test": "node --test tests/axioma.test.mjs", "example": "node examples/review.mjs" }
+}

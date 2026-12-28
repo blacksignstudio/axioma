@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Cite AXIOMA with its version. For a quotation, add the unit ID, byte range and SHA-256."
+type: software
+title: "AXIOMA"
+abstract: "Checks a decision against a dated record of facts and shows what the decision depends on."
+version: "25.0"
+authors:
+  - name: "AXIOMA project"
+repository-code: "https://github.com/blacksignstudio/axioma"
+url: "https://blacksign.studio/en/lab/axioma/"
+license:
+  - MIT
+  - CC0-1.0

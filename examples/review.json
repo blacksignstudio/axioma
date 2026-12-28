@@ -1,0 +1,23 @@
+{
+  "route": "route/delegation-and-continuation",
+  "at": 3,
+  "observations": [
+    {
+      "id": "A", "at": 1, "subject": "Billing service", "route": "route/delegation-and-continuation",
+      "check": "basis", "value": true, "source": "Deploy log. Release 1 went out on the new owner’s approval alone."
+    },
+    {
+      "id": "B", "at": 2, "subject": "Billing service", "route": "route/delegation-and-continuation",
+      "check": "risk", "value": false, "source": "Engineering manager. The new owner approves every release."
+    },
+    {
+      "id": "C", "at": 3, "subject": "Billing service", "route": "route/delegation-and-continuation",
+      "check": "risk", "value": true, "source": "CI log. Release 2 was blocked until the former owner approved it."
+    },
+    {
+      "id": "D", "at": 4, "until": 5, "subject": "Billing service", "route": "route/delegation-and-continuation",
+      "check": "risk", "value": true, "source": "Release policy. During the change freeze every release needs the former owner’s approval.",
+      "replaces": ["B", "C"]
+    }
+  ]
+}

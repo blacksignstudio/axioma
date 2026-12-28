@@ -1,0 +1,18 @@
+AXIOMA 25.0
+Copyright 2026 AXIOMA project
+
+Code              MIT License                 LICENSE
+Texts and data    CC0 1.0 Universal           LICENSES/CC0-1.0.txt
+Montserrat font   SIL Open Font License 1.1   LICENSES/OFL-1.1.txt
+
+The code is in axioma/, examples/, js/, tests/, web/ and .github/, and in
+__main__.py, agent_stdio.py, package.json, .gitattributes and .gitignore.
+The font is in fonts/. All other files are texts and data, dedicated to the
+public domain to the extent of the rights held by the AXIOMA project.
+The browser version combines all three.
+
+Montserrat variable font subset
+Copyright 2024 The Montserrat.Git Project Authors
+https://github.com/JulietaUla/Montserrat.git
+
+manifest.json lists the license of every file.

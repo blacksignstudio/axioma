@@ -1,0 +1,236 @@
+{
+  "schema": "axioma.decisions.v1",
+  "interrogatives": "who whom whose what why which when where how is are am can could do does did have had has would will should shall may might must was were",
+  "facts": "what is the capital|who won|how many|how much is|how much does|how long is|how far|what time|which year|what year|what date|what day|how old|how tall|how fast|what temperature|when was|where was|who was|who is the president|who is the king|who invented|who wrote|who founded|who discovered|what is the population|current price|weather|temperature|boiling point|formula|equation|calculate|convert|conversion|multiply|divide by|square root|kilomet*|celsius|fahrenheit|how many kilograms|kilowatt*|litre*|grams|voltage|pounds|meters|metres|physics|recipe|translate|translation of|define|definition of|write a program|write code|how to install|how do i install|is it legal|tax rate|exchange rate|medical|diagnos*|dosage|scores today|what is the score|flight number|chemical|currency|release date|stock price|price of|what is the date|distance between|how do i reset|where can i buy|how do i fix|what is the speed|symptoms|what time zone|latest news|cpu|gigahertz|sine of|take the derivative|national flag|planet*|theorem|who painted|named after|was born|speed of light|wins the|when did|install*|download speed|founded in|spell|spelling|recipe*|pronounce|rainfall|calories|volts|current rate|profit margin|height of|length of|roman numeral*|capital of|in miles|postal code|what does the word|currency|kilobyte*|equivalent to|square miles|what is the area|what is the value|what is the maximum|minimum age|what is the date|where is the city|how to fix|number of|weather forecast|storage|ram|hardware|javascript|gigabyte*|megabyte*|http|sql|unix|linux|windows|python|chess|guitar|password reset|spelling|who played|average speed",
+  "stop": "does shall might whom were have must would whose about above after again against all along already also always among another answer any anyone anything around ask away back because been before being below between both bring came come could decision each even every everyone everything find first form from give good great hand hands have here into just keep know like many make much more most must name need never only other over please really right same should some someone start still such take tell than that their them then there these they thing things think this those through time today under until very want what when where which while will with within without work world would your yourself",
+  "routes": {
+    "route/evidence-and-correction": {
+      "name": "Evidence",
+      "example": "Two reports give different numbers. Which one should we rely on?",
+      "focus": "which source to rely on",
+      "note": "Compare the sources before you change the record.",
+      "question": "What independent record or repeated measurement supports the version you want to use?",
+      "basis": "Is there a dated source for this version that someone else can check?",
+      "risk": "Did unwelcome news have to meet a stricter standard than good news?",
+      "advice": {
+        "supported": "Compare both versions against the same source. Mark the outdated one with a date.",
+        "reconsider": "Hold the preferred version until the opposing reports have had the same test."
+      },
+      "pattern": [
+        "prove*|proof|supports|conclude*|conclusion*|caus*|establish*|deduce*|drawing conclusion*|attribut*|possib*|explain*",
+        "same|test*|compar*|result*|data|claim*|wrote|account*|number*|observation*|group*|found*|common|copy|copies|trace*|pattern*|experiment*|evidence|happen*|because|basis|helped|made a difference|worked|fell|dropped|rose|increased|decreased|improved|declined|after|before and after"
+      ],
+      "signals": [
+        "evidence|proof|fact check|verify|verif*|corroborat*|authenticate*|witness*|reliab*|hearsay|rumor*|rumour*|unconfirmed|observation*|uncertain*|secondhand|firsthand|unproven|assumption*|unverified|provenance|eyewitness*|infer*|speculat*|substantiat*|recorded fact|root cause|audit trail|benchmark*|survey*|what proof|load test*",
+        "contradict*|conflicting|inconsistent|discrepanc*|disput*|doesn't match|do not match|different version*|which version|two version*|different account*|different date*|incompatible account*|clash*|doesn't add up|which one is right|do not agree|is true|is accurate|wrong number|which is right|which is correct|do we believe|should i believe|mismatch*|which number*|which figure*|which result*|which document*|different number*|different revenue|different total*|different result*|numbers differ|figures differ|count* differently|do not reconcile|does not reconcile|does not match|strong enough to",
+        "retract*|correct|correcting|correction*|corrected|mistak*|misreport*|amendment*|supersed*|obsolete|outdated|expired|different memories|in force|still apply|still applies|still valid|trust|trustworthy source*|mistrust|trusting|trusted|what happened|what changed|what happened here|was agreed|actually agreed|remember*|recollect*|misremember*|misquot*|revised version|revision history|factual|attribution|conclusion*|causal*|cause and effect|alternative explanation*|bias*|uncertainty|confidence|what is known|what remains unknown|which source*|first hand|second hand|correlat*|can we conclude|can we infer|reporting bias|strength of the case|support the claim|support this claim|distinguish between|confound*|explain the difference|tested|experimen*|controlled trial*|unproven|sample size|numbers don t|numbers do not|differences between|independent sources|same source|count twice|double count*|agree on the date|which account*|different figures|reconstruct*|believable|suspect*|assume*|is this accurate|rumour*|was it ever|fact or|checking a claim"
+      ],
+      "facets": [
+        "report*|account*|version*|claim*|testimon*|record*|contract*|agreement*|invoice*|log*|note*|document*|receipt*|minutes|email*|entry|reporter*|archive*|source*",
+        "false|true|fact*|accurat*|wrong|change*|earlier|old|original*|says|said|show*|believe*|different|match*|latest|previous|valid*|rely|know|seen|saw|trace*|check*|independent*|happen*|memory|past|prior"
+      ],
+      "highlight": "change*|newer|record*|version*|amend*|obsolete|replac*|supersed*|correct*|revision*|still applies|in force|contradict*|remember*|accord*|agreement*",
+      "key": 16,
+      "companion": 25
+    },
+    "route/authority-and-proportion": {
+      "name": "Access and approval",
+      "example": "Who may approve access to the customer database, and for how long?",
+      "focus": "who may approve this",
+      "note": "Check who set the limit and why.",
+      "question": "Who approved this specific action, and when does the approval end?",
+      "basis": "Has a named person approved exactly this action for this period?",
+      "risk": "Is the restriction out of date, or does it keep people from reporting errors?",
+      "advice": {
+        "supported": "Keep the scope narrow. Record who can lift the restriction and under what condition.",
+        "reconsider": "Review the restriction and give people a way to object before you extend it."
+      },
+      "pattern": [
+        "only|minimal*|single change|smallest|specified|intact|untouched|preserv*|without altering|just the",
+        "edit*|mov*|chang*|replac*|rewrit*|revis*|correct*|insert*|remov*|shorten*|reword*|adjust*|alter*|fix*|modif*|reorder*"
+      ],
+      "signals": [
+        "permission*|authori*|entitled|mandate*|consent*|allowed|allowance|permitted|authoris*|permit*|whose approval|needs approval|need approval|get approval|prior approval|formal approval|written approval|approval to|approval for|approval from|approved|approves|approve|clearance|have the right|right to|who may|may i|may we|am i entitled|am i free|within the scope|entitle*|outside the scope|have a right|allowed to|allowed|entitled to|entrusted|grant*|my remit|can i also|does that mean i can|what am i allowed|entitlement|at liberty|entitles|can i let|overstepping|confine*|impose*|minimum change|minimal change*|smallest change*|limited edit*|limited scope|touch only|restricted to|restrict to|only change|without changing|unchanged elsewhere|leave everything else|leave the rest|only this|limit the change*|may i share|may we share|am i allowed|can i share|can we share|without asking|without asking them|outside my role|within scope|overreach*|cross the line|overstep*|sign off|without a review|without review|admin right*|who approves|who can approve|who signs off|two person rule|least privilege|remote access|production access|customer access",
+        "privacy|private|access|visible|permissionless|confidential*|sensitive|personal data|personal information|disclos*|redact*|leak*|unauthori*|expos*|restrict*|revoke*|lock out|locked out|shut out|suspend*|block access|publicly|anonym*|protect data|protect someone*|protect privacy|protect a|protect the|protected information|unsolicited|right to enter|granted|allowed to enter|accidental*|api key*|credential*|customer data|customer record*|company account*",
+        "proportion*|excessive force|least invasive|too far|sanction*|ban|banning|banned|punish*|intervene*|intervention|oversight|supervis*|enforce*|monitoring|control over|power over|limit access|how much pressure|unnecessary force|overreact*"
+      ],
+      "facets": [
+        "share*|forward*|publish*|send*|post*|upload*|view*|copy|copies|edit*|remove*|delete*|use|open*|read*|release*|restrict*|hide|keep*|close*|show*|access*|stop*",
+        "someone else*|someone*|file*|note*|colleague*|record*|personal|public|authorised|authoriz*|data|message*|password*|director*|admin*|manager*|limit*|request*|scope|boundary|boundaries|only|temporar*|emergency"
+      ],
+      "highlight": "private|consent*|expose*|publish*|share*|access*|disclos*|permission*|confidential*|visibility",
+      "key": 22,
+      "companion": 2
+    },
+    "route/alliance-and-conflict": {
+      "name": "Disagreement",
+      "example": "Two teams disagree on the design. How can they keep working together?",
+      "focus": "how to work together while you disagree",
+      "note": "Keep the shared work moving and the disagreement on record.",
+      "question": "What can both sides still do together, and what would settle the dispute?",
+      "basis": "Have both sides agreed on a shared task and on what would settle the dispute?",
+      "risk": "Is one side still pressing the other after the agreed condition was met?",
+      "advice": {
+        "supported": "Keep the objection in the record. Take one joint step that both sides would describe the same way.",
+        "reconsider": "Stop the argument about who is right. Ask someone both sides accept to check the agreed condition."
+      },
+      "pattern": [
+        "two|several|both|differ*|conflict*|compare*|contrary|multiple|more than one|oppos*|another reader|one reader",
+        "explanation*|interpret*|reading*|reader*|position*|interest*|meaning*|view*|voices|understand*|sides"
+      ],
+      "signals": [
+        "disagree*|disagreement*|conflict*|dissent*|divided|at odds|argument*|argu*|fight*|feud*|oppos*|refuse*|impasse|deadlock*|standoff|quarrel*|can't agree|cannot agree|different meaning*|different interpretation*|two reading*|both reading*|tension between|both interpretation*|objection*|veto*|friction|object to|objected|split over|won't agree|opposes|reject each other|rejected our|different direction*|different priorit*",
+        "coauthor*|co author*|collaborat*|joint*|partners*|partner|alliance*|negotia*|compromis*|reconcil*|mediat*|work together|working together|common ground|stay together|mutual*|cooperat*|shared goal*|coalition*|both sides|concession*|trade off|peace|bargain*|side by side|keep both|two plausible|different view*|different position*|several interpretation*|treaty|common aim|equally plausible|interpretations|two possible|share credit|credit fairly|give both|settle the matter|reaching agreement|one wants|one side|opposite view*|broker*|resolution|compatible|competing interests|friendship|shared decision*|staying friends|refusal|no unanimity|incompatible demands|both possible|coexist*|coalition*|veto|terms acceptable|common purpose|opposing|rival*|consensus|middle way|middle ground|meet halfway|find a compromise|both teams|both departments"
+      ],
+      "facets": [
+        "together|tension*|team*|partner*|other*|each|both|shared|joint|colleague*|coworker*|parties|sides|two|different",
+        "view*|position*|want*|mean*|opinion*|interpret*|interest*|readings|reading|agree*|resolve*|insist*|equal*|accept*|refus*|lose|terms|debate*|opposite*|values|separate*|pull*|direction*|incompatible|vision*"
+      ],
+      "highlight": "cooperat*|collaborat*|conflict*|partner*|together|shared|joint|oppos*|disagree*|dissent*|refuse*|respect*|object*",
+      "key": 21,
+      "companion": 20
+    },
+    "route/centre-and-motive": {
+      "name": "Intent",
+      "example": "The new version is smoother, but it no longer sounds like us. Should we keep it?",
+      "focus": "whether this is still what you meant",
+      "note": "Separate your own goal from the wish for approval.",
+      "question": "Which part of this decision would you keep if nobody else were going to see it?",
+      "basis": "Can the author explain the change and stand behind it?",
+      "risk": "Is the choice mainly about winning approval or proving independence?",
+      "advice": {
+        "supported": "Ask the author to restate the goal in their own words and compare the change with it.",
+        "reconsider": "Try a plainer version that does not have to impress anyone."
+      },
+      "pattern": [
+        "poem*|poetic|poetry|stanza*|lyric*|verse*|image*|narrator*|metaphor*|monologue*",
+        "tone|style|retain*|preserv*|write*|line*|sound*|imagery|voice*|keep*|say*|saying|distinct*|my|lose*|lost"
+      ],
+      "signals": [
+        "myself|own voice|my voice|his voice|her voice|our voice|their voice|author s voice|narrator*|sound* like|doesn't sound|no longer sound*|recognis*|recogniz*|authentic*|identity|true to|integrity|lose myself|lost myself|alien*|my own|not mine|who i am|feel* like me|not me|genuine*|imitat*|my style|our style|my tone|voice|distinctive*|individuality|character of|personal style|still us|still our|on brand|off brand|brand voice|our tone|what we meant|what i meant|original intent|original goal*|original purpose|original idea|our mission|set out to|our own problem|product vision|lost sight of|mission drift",
+        "motive*|motivat*|intention*|my values|applause|praise|admiration|impress*|status symbol|expectations|seeking approval|win approval|crave approval|earn approval|gain approval|if no one knew|if nobody knew|if no one saw|if nobody saw|if no one heard|if nobody heard|if nobody ever|if no one ever|if nobody were watching|for the applause|self worth|people pleasing|for myself|someone else's dream|my purpose|vanity|ego|my desire|prove myself|what i want|really want|own reasons|i want|my true|i value|expect of me|external pressure|whose ambition*|what do i want|doing it for|doing this for|doing this to|what matters to me|matters to me|why do i|whose dream|for the audience|whose idea|to please|good enough for|family pressure|my family expects|other people expect|fear of disappointing|feel like my|true to myself|true to me|recognise myself|recognize myself|whose words|change who i am|wanted for me|creative control|creative freedom|writing style|narrative style|cadence|tone of voice|character* voice|personal ambition|my ambition|my heart|motivation|writing in|original tone|write a poem|stanza*|poetic|narrat*|impersonal|generic|sound less|still mine|i really want|honest with myself|what drives|my own decision|my choice|myself or|imitating|performing for|inner voice|image of|approve of me|fit in|peer pressure|pretend*|chasing status|why are we doing|why are we building|why are we still|why do we do|why did we start|real reason*|prestige|fashionable|to look good|copying a competitor|copy our competitor*|for investors|investor* expect*"
+      ],
+      "facets": [
+        "writer*|editor*|rewrite*|rewrit*|poem*|prose|polish*|author*|draft*|writing|line*|ending|song*|text*|edit*|word*|story|novel*|job|career|path|parents*|audience",
+        "lost|lose*|change*|meaning*|tone|feel*|missing|persuasive|style|smooth*|clear*|keep|ownership|faithful*|distinct*|personal|preserv*|convinc*|sound*|pressure*|want*|please*"
+      ],
+      "highlight": "pressure|want*|career|approval|praise|admiration|motive*|intention*|purpose|choice",
+      "key": 3,
+      "companion": 10
+    },
+    "route/choose-and-complete": {
+      "name": "Priorities and delivery",
+      "example": "We promised two features and only one can ship today. Which should we finish first?",
+      "focus": "what to finish first",
+      "note": "Choosing a task and proving that it was delivered are two separate checks.",
+      "question": "What can reach the recipient in usable form in the time left?",
+      "basis": "Has the recipient confirmed a usable result or agreed to a change?",
+      "risk": "Was the work marked as done while part of it is missing or unusable?",
+      "advice": {
+        "supported": "Compare what was received with what was promised. Say exactly what is still open.",
+        "reconsider": "Reopen the task and test the result with the recipient before you close it."
+      },
+      "pattern": [
+        "ship*|deliver*|release*|finished|close*|end|fulfil*|sent|final|handed|complete*",
+        "done|still|remain*|open|pending|can t|customer*|client*|recipient*|outstanding*|left|blocked|didn t|failed|produce*|receive*|use*|actual*"
+      ],
+      "signals": [
+        "priorit*|triage|competing deadline*|limited capacity|must wait|where to start|which should|finish one|what comes next|which to do|simultaneous*|run late|defer*|outstanding task*|cutoff|due today|due tomorrow|by noon|by midnight|one slot|one place left|short on time|not time|only enough|postpon*|both due|single slot|torn between|competing requests|scarce resource*|allocate*|competing commitment*|miss a promise|do first|first priority|comes first|goes first|choose between|which one first|which first|can't do both|cannot do both|afford both|afford one|pay for one|room for one|can fund one|can fund only|only one|one of two|not enough time|out of time|limited time|limited budget|time left|time for one|enough time|time to finish|two promise*|two tasks|overcommitt*|tradeoff*|postpone*|which task*|decide between|which promise*|time runs out|conflicting demands|fix first|fix before|ship first|build first|before the release|before launch|before we launch|backlog*|cut scope|reduce scope|must have|nice to have|which feature*|which bug*|which project*|budget for one|top priority",
+        "complet*|finished|finish*|deliver*|deadline*|undelivered|unfinish*|handed in|hand in|follow through|close out|is it done|call it done|done yet|count* as done|definition of done|closure|close the task|mark* done|ready to ship|recipient*|usable|unusable|received confirmation|reached them|reopen*|pending task*|outstanding work|fulfilled|fulfil*|unfinished business|kept my promise|delivered|late delivery|overdue|confirm receipt|acceptance criteria|mark complete|finished product|final result|final status|remains to be done|still needed|what remains|outstanding items|final check|received it|proof of receipt|reached the|what counts|signing off|actually works|truly done|ready to use|left to do|finish line|outstanding obligation|shipping|arrived|arrive* safely|promised result|commitments|which should wait|acceptance test*|go live|gone live|call it complete|must be ready"
+      ],
+      "facets": [
+        "choose|choice|owe|decide|select*|option*|promise*|commitment*|obligation*|plan*|result*|remaining|ready|sent|send|produce*|ship*|done|received|reach*|handed|submitted|task*|project*|work*|responsibilit*",
+        "both|one|two|first|competing|today|tonight|tomorrow|late*|on time|due|end|left|cost*|time|simultaneous*|same day|next|accepted*|use*|received|remain*|promised|while|already|confirmed|enough|now"
+      ],
+      "highlight": "competing|priorit*|first|choose|decide|enough|both|only one|two|limited|urgent*",
+      "key": 9,
+      "companion": 6
+    },
+    "route/delegation-and-continuation": {
+      "name": "Handover",
+      "example": "The service has a new owner. Can they release it without my approval?",
+      "focus": "who decides after a handover",
+      "note": "Follow one decision from approval to execution.",
+      "question": "If the former owner could not be reached, whose decision would count?",
+      "basis": "Has the new owner made a decision and seen it carried out independently?",
+      "risk": "Does the work still depend on the former owner’s approval?",
+      "advice": {
+        "supported": "Check the next decision while the former owner is away. Can the new owner still see it through?",
+        "reconsider": "Find the point where work stops. Who holds the authority or the access that the new owner needs?"
+      },
+      "contrast": [
+        "successor*|predecessor*|new head|new director|new lead*|new manager|new chief|replac* me|takes over|took over|taken over|in charge|in command|stepped down|stepped aside|handed over|passed on the|gave up the|retired|delegated|in her name|in his name|in their name|holds the keys|has the keys|has the title|on paper|who runs|who decides|signs the|signs every|signs all|signs off|signed by|new owner*|new maintainer*|new operator*|new admin*|new cfo|new cto|new ceo|new head of|new team|former owner*|previous owner*|former maintainer*|previous maintainer*|handed off|hands off",
+        "wait for my|waits for my|wait for his|waits for his|wait for her|waits for her|wait for their|waits for their|wait for the old|waits for the old|my nod|his nod|her nod|my say so|my go ahead|my blessing|still calls|still call|still ask*|still need*|still come* to|still clear*|still answer* to|still check*|still ring*|still decide*|still control*|still require*|until i|unless i|until the old|unless the old|without my|nothing move*|nothing leave*|nothing happen*|permission from|founder s permission|my permission|my approval|my signature|my consent|i approve|i sign off|to approve|has to ask|have to ask|veto*|final say|last word|old boss|former boss|calls the shots|without the old|without the former|without the previous|without their|depend* on the old|depend* on the former|former one|old one|former owner s approval|previous owner s approval|owner s approval|still go* through|still approve*|still wait*|still depend*|still rel* on"
+      ],
+      "pattern": [
+        "resum*|continu*|carry*|restart*|pick up|follow up|inher*",
+        "last|previous|gap|left|before|current|earlier|notes|from|session*|standing|project*|responsib*"
+      ],
+      "signals": [
+        "delegat*|handov*|handoff*|hand over|handing over|pass on|pass the torch|take over|taking over|takes over|succession|successor*|predecessor*|continuity|replacement*|retir*|step down|stepping down|leaves the team|when i leave|when i go|after i leave|resign*|depart*|stand in for|substitute*|away from work|in my absence|in their absence|in his absence|in her absence|when i'm gone|when i am gone|carry on|continue without|work without|without me|without us|without them|without him|without her|independently|indispensable|single point of failure|pass the baton|pass control|transfer responsibility|train someone|replace me|succeed me|take my place|on their own|on her own|on his own|self sufficient|sustain itself|outlive*|new owner*|new maintainer*|former owner*|previous owner*|previous maintainer*|change of ownership|ownership change*|transfer* ownership|transfer of ownership|bus factor|key person|knowledge transfer|offboard*|handed off|handing off",
+        "founder*|deputy|apprentice*|new lead*|new manager*|incoming|outgoing|mentor*|checkpoint*|pick up where|resume from|where we left off|pick up the work|resume the|resume a|resuming|pick this up|pick it up|carry forward|carried forward|carry it on|after a gap|last session|take it from here|continue from|start where|left off|when i go|continue the work|continue a project|checkpoint|restart from|project history|before i leave|what should i leave|cover for|can they run|next shift|fill in for|preparing to leave|take my role|working alone|replacement*|transferring|business running|going away|continuation|pass it on|pass it down|without waiting|next generation|new person|new hire|who will run|nobody else knows|after me|run it alone|one person knows|resume work|only person who|going on leave|parental leave|who takes over|who inherits"
+      ],
+      "facets": [
+        "lead*|director*|boss*|manager*|team*|organisation*|organization*|workshop*|business*|company|responsib*|colleague*|assistant*|decision*|operation*|project*|next person|someone else",
+        "absen*|leave*|leaving|left|gone|away|holiday|vacation|move on|quit*|exit*|transfer*|depend*|continue*|continuit*|in charge|replace*|pass*|taking|instead|without|remain*|inherit*|teach*|train*|unavailable|alone"
+      ],
+      "highlight": "independen*|delegate*|train*|teach*|practic*|depend*|still|approval|approve*|learn*",
+      "key": 26,
+      "companion": 24
+    },
+    "route/living-order": {
+      "name": "Rules and processes",
+      "example": "Our approval process slows every release and people work around it. Should the rule change?",
+      "focus": "whether the rule still works",
+      "note": "Judge the rule by the result people actually get.",
+      "question": "What does the workaround achieve that the current rule does not?",
+      "basis": "Does the rule give the people who rely on it the result it was meant to give?",
+      "risk": "Do people have to bypass the rule or hide failures to meet its targets?",
+      "advice": {
+        "supported": "Compare results under the rule with a reversible exception. Keep the reason for the earlier rule on record.",
+        "reconsider": "Pause the rollout. Ask someone who uses the workaround to show the missing step."
+      },
+      "pattern": [
+        "rule*|procedure*|target*|standard*|routine*|form*|step*|measure*|norm*|indicator*|practice*|process*",
+        "reward*|skew*|incentive*|failure*|more harm|exclude*|useful*|still help*|barrier*|hurts|harm*|ignored|unfair*|backfir*|burden*|suffer*|distort*|causing|prevent*|defeat*|undermin*|work against|makes things worse|pointless|obsolete"
+      ],
+      "signals": [
+        "workaround*|work around|working around|bend the rule*|break the rule*|red tape|bureaucrac*|loophole*|gaming|perverse incentive*|unintended consequence*|box ticking|tick* boxes|checkbox*|rubber stamp*|outlived|obsolete rule*|old rule*|established rule*|one size fits all|exceptions|make an exception|rule change*|changing the rule*|change the rule*|procedur*|process improvement|policies|policy|protocol*|regulation*|guideline*|standard practice|standing order*|workflow*|checklist*|systemic|customary|tradition*|onboarding|newcomer*|bureaucratic|outgrown|incentive*|go around|goodhart*|shortcut*|short cut*|counted instead|paperwork|standard operating|out of date rule*|outdated rule*|old system|change a rule|broken rule*|old practice|apply equally|sensible exception|unwritten rule*|bypass*|obsolete process|performance indicator|obsolete metric*|side effect*|rewarding the wrong|nobody follows|doing it this way|we always have|how it has always|official way|used to help|used to work|causing delays|check the box|perverse effect|useless steps|wrong incentives|metric*|quota*|kpi*|convention*|status meeting*|recurring meeting*|weekly meeting*|weekly report*|approval process*|approval step*|review process*|everyone ignores|nobody reads|nobody uses|limit was set|still useful|still make* sense|dress code|style guide|hit their target*|meet their target*|wrong target*|response time target*"
+      ],
+      "facets": [
+        "rule*|policy|measure*|routine*|practice*|standard*|system*|target*|process*|method*|procedure*|norm*|way of working|form*|template*|ritual*|guidance|manual*",
+        "fail*|hurt*|old|stop*|hinder*|obstruct*|block*|skip*|bypass*|adapt*|ignored|ignoring|worse|backfire*|revise*|change*|help*|unfair*|improve*|update*|follow*|broken|outdated|no longer|rethink*|evolve*|breach*|people|new staff|team*|obsolete|outcome*|harm*|evade*|unhelpful|unworkable|outlive*|exception*|strict*|compliance|quality|incentive*|disadvantage*|badly"
+      ],
+      "highlight": "outcome*|purpose|result*|stopped|help*|customer*|work*|quality|people|success*",
+      "key": 25,
+      "companion": 9
+    },
+    "route/resilience-and-return": {
+      "name": "Workload",
+      "example": "The team has worked overtime for two weeks. Can it keep this pace until launch?",
+      "focus": "whether the pace is sustainable",
+      "note": "Check that the next push leaves enough capacity to continue.",
+      "question": "What pace leaves enough capacity to keep doing reliable work?",
+      "basis": "Is the team recovering and still producing reliable work at this pace?",
+      "risk": "Is sustained effort already causing repeated errors or making it hard to recover?",
+      "advice": {
+        "supported": "Protect the next break and agree when to resume. Check quality again afterwards.",
+        "reconsider": "Reduce the load and renegotiate the next deadline before repeating the same effort."
+      },
+      "pattern": [
+        "sleep*|tired*|exhaust*|push*|return*|resum*|break*|rest|stop*|pause*|resting",
+        "energy|effort*|work*|longer|exhaust*|tomorrow|tonight|worn*|again|tire*|late|strain*|shift*|day*|relentless|pressure|strength|night*|hour*"
+      ],
+      "signals": [
+        "exhaust*|weary|tired|fatigue*|burnout|burnt out|burned out|burning out|run down|worn out|drain*|straining|overload*|overwork*|overwhelm*|sleep*|all night|late night*|night shift*|through the night|working late|overtime|rest|resting|rested|recovery|recover*|recharge*|replenish*|resilience|stamina|endurance|sustainable pace|slow down|taking a break|take a break|day off|time off|keep going|push through|push on|pushing through|keep pushing|stretch* thin|running on empty|running out of energy|after a setback|setback*|start again|try again|lost time|catch up|make up for|fallen through|bounce back|back on my feet|take a pause|persever*|perfectionism|burn out|worn down|all nighter*|pull another|accumulated strain|every night|falling asleep|quality drops|can't go on|can t go on|no energy|no strength|take time off|take the night|pace myself|constant stress|not sustainable|collapse from|unsustainable|can't keep|can t keep|break down|wearing out|wearing us|time to recover|through the weekend|falling apart|start over|pause for|when to stop|let it rest|never stop|when to quit|physically|worked every day|no days off|can barely|without breaking|pushing harder|costing us|energy left|losing steam|lack of energy|stretched thin|under strain|too long|repeated losses|constant work|rest now|every weekend|each weekend|understaffed|short staffed|keep supporting|keep maintaining|keep this pace|keep up this|crunch|at capacity|over capacity|no slack|double shift*|until midnight|tomorrow off|how long can|weekly release*|sustain this pace"
+      ],
+      "facets": [
+        "strength|energy|reserve*|workload*|load|pace|capacity|pressure|strength|work*|mistake*|effort*|hours|task*|team*|project*|failure*|collapse*|stopped",
+        "break|long term|tomorrow|again|weekend|late|pause*|return*|resume*|continue*|last night|evening|night*|sustain*|stop*|strain|lost|loss|another shift|another day|repeated*|running out|retain|worth continuing|longer|too much|health|cost|ruin*|rushing|back to work|give up|more hours"
+      ],
+      "highlight": "stop*|end|endless*|abandon*|let go|finished|complete*|difficult*|give up|quit*",
+      "key": 8,
+      "companion": 12
+    }
+  }
+}
