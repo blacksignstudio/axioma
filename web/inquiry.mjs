@@ -54,8 +54,13 @@ function inquiryPage() {
 
 function inquiryResult(x) {
   const banner = `<span class="num" data-status="${x.status}">${({abstain:"No match",match:"Match",clarify:"Two types fit"})[x.status]}</span>`;
+  const manual = `<div class="choices">${routes.map(k=>href(k,routeTitle(k))).join("")}</div>`;
+  const sources = x.passages.map(c=>`<details class="proof"><summary>Pair ${pad(pairs.indexOf(c.id)+1,3)} · ${esc(label(c.id))}</summary>
+    ${paired(c)}${href(c.id,"Open the pair ↗")}</details>`).join("");
   if (x.status==="abstain") return `<div class="outcome">${banner}<h2>Choose a type</h2>
-    <p>None of the eight types fits this question. Pick one below or use different words.</p><div class="choices">${routes.map(k=>href(k,routeTitle(k))).join("")}</div></div>`;
+    <p>${sources ? "These words occur in the library. They do not identify a decision type." :
+      "Try a different question in English or pick a decision type below."}</p>${manual}
+    ${sources ? '<p class="dim">Related passages</p>'+sources : ""}</div>`;
   const n = x.status==="clarify" ? 2 : 1;
   const choices = x.options.slice(0,n).map(o=>`<article class="proposal">
     <span class="num">Type ${pad(routes.indexOf(o.route)+1)}</span><h3>${esc(o.name)}</h3>
@@ -64,9 +69,9 @@ function inquiryResult(x) {
   </article>`);
   return `${banner}<h2>${x.status==="clarify"?"Which one do you mean?":esc(x.question || "Found in the texts")}</h2>
     <div class="proposals">${choices.join("")}</div>
-    <p class="dim">${x.options.length ? "Passages behind this type" : "These passages contain the words"}</p>
-    ${x.passages.map(c=>`<details class="proof"><summary>Pair ${pad(pairs.indexOf(c.id)+1,3)} · ${esc(label(c.id))}</summary>
-      ${paired(c)}${href(c.id,"Open the pair ↗")}</details>`).join("")}`;
+    <details><summary>Choose another type</summary>${manual}</details>
+    <p class="dim">${n===2 ? "Passages behind these types" : "Passages behind this type"}</p>
+    ${sources}`;
 }
 function bindInquiry() {
   const form = view.querySelector("#inquiry"), field = form.elements.question, reply = view.querySelector("#reply");
@@ -114,6 +119,8 @@ function reviewPage(id) {
   return `<div id="review">${heading(sample ? "Example" : "Review",title,hint)}
     <div id="timeline" class="choice" aria-label="History"></div>
     <div id="verdict" aria-live="polite"></div>
+    <div class="row"><button id="save-record" type="button" disabled>Save request.json</button>
+      ${sample ? "" : `<a class="action" href="#${encodeURI(id)}" target="_blank" rel="noopener">New record in a new tab</a>`}</div>
     <div id="actions"></div><div id="history"></div>
     <aside class="row">${sample ? href("ask","Check your own decision →","button") : href("review","Open the example ↗")}${href(route,"About this type ↗")}</aside>
   </div>`;
@@ -125,7 +132,7 @@ function reportPane(r, sample) {
   const alternatives = Object.entries(r.branches).map(([v,b])=>`<div>${v==="yes"?"Yes":"No"} → ${b.status}</div>`);
   const impacts = Object.entries(r.without).map(([id,status])=>`<div>Without ${esc(id)} → ${status}</div>`);
   return `<div class="ledger"><section class="judgment">
-    <div class="eyebrow" data-report="${r.status}">Step ${pad(r.at)}${sample?" · "+milestones[r.at-1]:""}</div>
+    <div class="eyebrow" data-report="${r.status}">Step ${pad(r.at)}${sample?" · "+milestones[r.at-1]:r.subject?" · "+esc(r.subject):""}</div>
     <h2>${reportNames[r.status]}</h2><p>${esc(sample ? findings[r.at] : r.advice)}</p>
     ${alternatives.length ? `<div class="eject"><div class="eyebrow">Settle this next</div>
       <p>${esc(r.question)}</p>${alternatives.join("")}</div>`:""}
@@ -144,7 +151,7 @@ function journal(r, rows) {
   return `<aside><div class="eyebrow">Record · ${esc(r.subject || "no entries yet")}</div>
     ${log.join("")}
     <details><summary>JSON · request and report</summary>
-      <p>Send the first block to the review command to get the second one. It holds the whole record, including later entries.</p>
+      <p>The request includes the full record and the selected step. Save it beside the ZIP, then run <code>python axioma-${version}.zip review --input request.json</code> to reproduce the report.</p>
       <textarea readonly spellcheck="false" aria-label="Review input">${esc(JSON.stringify(request,null,2))}</textarea>
       <textarea readonly spellcheck="false" aria-label="Review result">${esc(JSON.stringify(r,null,2))}</textarea></details>
     </aside>
@@ -178,8 +185,19 @@ function bindReview(id) {
   const rows = notebooks.get(id), root = view.querySelector("#review");
   const timeline = root.querySelector("#timeline"), verdict = root.querySelector("#verdict");
   const actions = root.querySelector("#actions"), history = root.querySelector("#history");
+  const save = root.querySelector("#save-record");
+  save.addEventListener("click", () => {
+    const request = history.querySelector('[aria-label="Review input"]').value;
+    const url = URL.createObjectURL(new Blob([request+"\n"], {type:"application/json"}));
+    const link = document.createElement("a");
+    link.download = "request.json";
+    link.href = url;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
   let ticket = 0;
   async function show(at) {
+    save.disabled = true;
     const current = ++ticket;
     try {
       const r = await lib.review(route,rows,at);
@@ -193,6 +211,7 @@ function bindReview(id) {
       }
       verdict.innerHTML = reportPane(r,sample);
       history.innerHTML = journal(r,rows);
+      save.disabled = false;
       if (sample) return;
       actions.innerHTML = editor(r,rows);
       const form = actions.querySelector("form");

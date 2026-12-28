@@ -40,11 +40,13 @@ def rank(lib, query):
         facets = [v for group in spec["facets"] if (v := match(group, normal))]
         pattern = [match(group, normal) for group in spec["pattern"]]
         joint = all(pattern) and len(set(pattern)) == 2
-        # A title or signature alone says little. Look for a separate sign of dependence.
+        # A contrast needs two independent cues. The object can split a phrasal verb.
         contrast = []
         if "contrast" in spec:
             role, gate = spec["contrast"]
             first = patterns(role).search(normal)
+            if not first and uid == "route/delegation-and-continuation":
+                first = re.search(r"\bhand(?:s|ed|ing)?(?: [a-z0-9]+){1,4} (?:over|off)\b", normal)
             if first:
                 # The same words cannot supply both parts of the contrast.
                 other = match(gate, normal[:first.start()] + " / " + normal[first.end():])
@@ -83,7 +85,7 @@ def rank(lib, query):
     if not options:
         question = "?" in query or normal.split()[0] in rules["interrogatives"].split()
         if exact and not question:
-            return "match", "passage_overlap", [], exact, None
+            return "abstain", "passage_overlap", [], exact, None
         return "abstain", "insufficient_support", [], [], None
     leader = options[0]
     split = len(options) == 2 and (leader["score"] - options[1]["score"] <= 1 or

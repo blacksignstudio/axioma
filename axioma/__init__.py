@@ -1,4 +1,4 @@
-"""AXIOMA 25.0. Decision review, exact quotations and graph queries.
+"""AXIOMA 25.0.1. Decision review, exact quotations and graph queries.
 
 Ranges count UTF-8 bytes, end exclusive.
 """
@@ -10,7 +10,7 @@ from pathlib import Path, PurePosixPath
 import re
 from zipfile import ZipFile
 
-VERSION = "25.0"
+VERSION = "25.0.1"
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = f"https://raw.githubusercontent.com/blacksignstudio/axioma/v{VERSION}/"
 WITNESS = {"cross_from_node", "cross_silentium", "cross_from_silentium", "cross_node",

@@ -69,7 +69,14 @@ const report = await axioma.review(route, observations, at);
 console.log(report.status, report.branches, report.without);
 ```
 
-On the command line, send the same JSON to `python -m axioma review`. Add `--at 5` to look at another step, or `--example` to use the included request.
+To read a record from a file, use `--input`. The second command overrides the step in the file. To edit the example, save a copy under a new name and pass that path instead. AXIOMA checks the original file against the manifest every time it opens.
+
+```sh
+python -m axioma review --input examples/review.json
+python -m axioma review --input examples/review.json --at 5
+```
+
+With no file or `--example`, `review` reads a JSON request from standard input.
 
 ### The record
 
@@ -99,12 +106,14 @@ A replaced entry stays out for good, even after its replacement expires. Without
 | `basis`, `risk` | The state of each check. `yes`, `no`, `unknown` or `conflict`. |
 | `question`, `pending` | The question to settle and the check it belongs to. `null` unless the status is `ask` or `conflict`. |
 | `branches` | The result for each answer to the open question. |
-| `without` | Entries whose removal changes the status, each with the new status. Removing an entry brings back the ones it replaced. |
+| `without` | Entries whose removal changes the status, each with the new status. |
 | `advice` | One practical next step. |
 | `active`, `retired`, `expired`, `future` | Entries that count now, were replaced, have ended or have not started. |
 | `checks` | The two questions of this decision type. |
 | `witness`, `caution` | The linked passages behind the checks. |
 | `authorized` | Always `false`. A report is not a permission. |
+
+To reproduce a result in `without`, remove that entry and delete its ID from any later `replaces` lists. Replay the remaining entries at the same step. An earlier entry can count again if it is still in date and no other entry replaces it.
 
 The first rule that fits sets the status.
 
@@ -122,15 +131,16 @@ Call `review` with an empty record to get the two questions first. The [tests](t
 
 | Status | Meaning |
 | --- | --- |
-| `match` | One type fits. `options` holds its ID and name, `question` holds the first thing to clarify. |
+| `match` | Use `options[0].route` for the suggested type. `question` gives its first check. |
 | `clarify` | Two types fit. `question` asks which one you mean. |
-| `abstain` | None of the types fits, or the question is outside the scope. No passages are returned. |
+| `abstain` | No type selected. `options` is empty and `question` is null. A phrase may still bring up related passages. |
 
 ```sh
 python -m axioma context "Two reports give different numbers. Which one should we rely on?"
+python -m axioma context "former measure memory"
 ```
 
-Each option lists the words that matched in `cues`. The score counts matched rules and is not a probability. The words and rules are in [decisions.json](decisions.json). When no type matches but the phrase occurs in a text, the reason is `passage_overlap` and `passages` holds the text.
+Each option lists the words that matched in `cues`. The score ranks candidates by the strength of the matching rules. The vocabulary is in [decisions.json](decisions.json). The second command returns `abstain` with reason `passage_overlap`. You can still read the quotations in `passages`.
 
 If the match is wrong, choose the type yourself. `python -m axioma types` lists all eight.
 
@@ -168,7 +178,22 @@ To read a unit without the library, follow these steps.
 
 1. For `kind` `node`, take the bytes from `start` to `end` of the file in `path`. For a field in `silentium.json`, parse the JSON and encode the string as UTF-8.
 2. Compare the SHA-256 of those bytes with `sha256` of the unit.
-3. For a linked pair, cut the range given in `graph.crossings` and compare it with `span_sha256`.
+3. For a linked pair, count the bytes in `graph.crossings` from the start of **that unit**. Compare the hash of the slice with `span_sha256`. Both ranges exclude the final offset.
+
+```python
+import json
+from hashlib import sha256
+from pathlib import Path
+
+graph = json.loads(Path("graph.json").read_bytes())
+units = {u["id"]: u for u in graph["units"]}
+span = graph["crossings"]["crossing/bridge-agreement-with-difference"]["node"]
+unit = units[span["unit"]]
+section = Path(unit["path"]).read_bytes()[unit["start"]:unit["end"]]
+assert sha256(section).hexdigest() == unit["sha256"]
+excerpt = section[span["start"]:span["end"]]
+assert sha256(excerpt).hexdigest() == span["span_sha256"]
+```
 
 Sections can overlap, because a chapter contains its own sections. An entry in a table of contents has the field `outlineFor`, which points to the full section.
 
@@ -183,7 +208,7 @@ The server speaks MCP 2025-11-25 over standard input and output. It has no netwo
   "mcpServers": {
     "axioma": {
       "command": "python",
-      "args": ["-B", "/path/to/axioma-25.0.zip", "mcp"]
+      "args": ["-B", "/path/to/axioma-25.0.1.zip", "mcp"]
     }
   }
 }
@@ -199,8 +224,8 @@ python -B examples/client.py
 
 ## Download files one by one
 
-A program can start from one address, [entry.json](https://raw.githubusercontent.com/blacksignstudio/axioma/v25.0/entry.json). It gives the version, the counts and the addresses of `manifest.json`, `catalog.json`, the graph and the decision types.
+A program can start from one address, [entry.json](https://raw.githubusercontent.com/blacksignstudio/axioma/v25.0.1/entry.json). It gives the version, the counts and the addresses of `manifest.json`, `catalog.json`, the graph and the decision types.
 
-`manifest.json` lists every file with its address, size, SHA-256, license and source. Check the size and the hash before you use a file. The hashes detect damage. To confirm where the files come from, compare them with an independent copy.
+`manifest.json` lists every file in the ZIP except the manifest itself. Each entry gives the address, size, SHA-256, license and source. Check the size and the hash before you use a file. The hashes detect damage. To confirm where the files come from, compare them with an independent copy.
 
-`entry.json` also contains the size and hash of the browser version. `python -m axioma page AXIOMA-25.0.html` builds the same file from the source.
+`entry.json` also contains the size and hash of the browser version. `python -m axioma page AXIOMA-25.0.1.html` builds the same file from the source.

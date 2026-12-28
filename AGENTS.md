@@ -4,7 +4,7 @@ AXIOMA is a read-only library. It reviews decisions and returns exact quotations
 
 ## Review a decision
 
-1. Call `context` with the question. Read `status` first. On `clarify`, pass the question on to the user. On `abstain`, say that no type fits or let the user choose one.
+1. Call `context` with the question. On `match`, use `options[0].route`. On `clarify`, pass the question on to the user. On `abstain`, let the user choose a type. A related passage alone cannot select one.
 2. Call `review` with an empty record to get the two checks of the type.
 3. Fill the record with facts from named sources. Leave a check open if you do not know the answer.
 4. Report `status`, `question` and the entries in `without`. If the status is `conflict`, keep both entries until a new source settles it.
@@ -14,7 +14,7 @@ AXIOMA is a read-only library. It reviews decisions and returns exact quotations
 
 ## Quote a text
 
-Give the version, unit ID, byte range and SHA-256 with every quotation. Use `verify` before you repeat a quotation from an earlier session.
+Give the version, unit ID, byte range and SHA-256 with every quotation. Count bytes from the start of the unit. Use `verify` before you repeat a quotation from an earlier session.
 
 ## Change this repository
 

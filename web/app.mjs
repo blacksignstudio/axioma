@@ -77,10 +77,10 @@ const axioma = await openAxioma();
 const {route, observations, at} = JSON.parse(await readFile("examples/review.json", "utf8"));
 const report = await axioma.review(route, observations, at);
 console.log(report.status, report.question);`],
-  ["Command line", `python axioma-25.0.zip types
-python axioma-25.0.zip context "Two reports give different numbers. Which one should we rely on?"
-python axioma-25.0.zip review --example --at 3`],
-  ["MCP client", JSON.stringify({mcpServers:{axioma:{command:"python",args:["-B","/path/to/axioma-25.0.zip","mcp"]}}},null,2)]
+  ["Command line", `python axioma-25.0.1.zip types
+python axioma-25.0.1.zip context "Two reports give different numbers. Which one should we rely on?"
+python axioma-25.0.1.zip review --example --at 3`],
+  ["MCP client", JSON.stringify({mcpServers:{axioma:{command:"python",args:["-B","/path/to/axioma-25.0.1.zip","mcp"]}}},null,2)]
 ];
 function codePage() {
   return `<article class="reading">${heading("Code","Use it in your application",
@@ -90,7 +90,7 @@ function codePage() {
 }
 function home() {
   return `<div class="hero"><div class="cover">
-    <p class="version">Version 25.0</p>
+    <p class="version">Version 25.0.1</p>
     <h1>AXIOMA</h1>
     <p class="opening">Know which decisions still hold.</p>
     <div class="cta">${href("review","Open the example","button")}${href("ask","Check your decision")}</div>
@@ -215,7 +215,7 @@ async function screen(id) {
       title(k),input.fields[k+"/entry/words"] || "")));
   if (id === "pairs") return heading("Library","115 linked pairs","Each pair links a passage from a module with a passage from the Keys. Open a pair to see both texts and their hashes.") + pairCards(pairs);
   if (id === "about") return heading("About","Code and license",
-      "AXIOMA 25.0 checks decisions against dated evidence. It comes with a graph of 438 texts and 26 Keys.") +
+      "AXIOMA 25.0.1 checks decisions against dated evidence. It comes with a graph of 438 texts and 26 Keys.") +
     `<article class="live"><p>The code is under the MIT License. The texts and data are under CC0 1.0. This page works offline and makes no network requests. Every quotation carries its address, byte range and SHA-256.</p>
     <aside><div class="eyebrow">Check the files from the unpacked ZIP</div><pre>python -m axioma audit\npython -m unittest discover -s tests\nnode --test tests/axioma.test.mjs</pre></aside></article>` +
     Object.entries(input.licenses).map(([k,v])=>`<details><summary>${esc(k)}</summary><pre>${esc(v)}</pre></details>`).join("");
@@ -283,7 +283,7 @@ async function draw() {
     queueField();
     if (id === "ask") bindInquiry();
     if (view.querySelector("#review")) bindReview(id);
-    document.title = (id==="home" ? "" : (view.querySelector("h1")?.innerText || "") + " · ") + "AXIOMA 25.0";
+    document.title = (id==="home" ? "" : (view.querySelector("h1")?.innerText || "") + " · ") + "AXIOMA 25.0.1";
     document.querySelectorAll("nav a").forEach(a => {
       if (a.hash.slice(1) === id.split("/")[0]) a.setAttribute("aria-current","page");
       else a.removeAttribute("aria-current");

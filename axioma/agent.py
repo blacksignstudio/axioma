@@ -28,7 +28,8 @@ CAPS = {
                   {"uid": TEXT, "relation": TEXT, "reverse": {"type": "boolean"}, "offset": NAT, "limit": LIMIT}, ["uid"]),
     "crossing": ("Read one linked pair of passages with its question.", {"uid": TEXT}, ["uid"]),
     "route": ("Read one decision type, its two checks and the linked passages behind them, e.g. route/evidence-and-correction.", {"uid": TEXT}, ["uid"]),
-    "context": ("Match a question in English to a decision type. Read status first. It is match, clarify or abstain.",
+    "context": ("Match an English question to a decision type. Use options[0].route on match. "
+                "On clarify ask the user. On abstain choose a type manually, even if passages are present.",
                 {"query": TEXT, "limit": dict(LIMIT, maximum=5)}, ["query"]),
     "verify": ("Check that a quotation matches this version exactly.", {"receipt": {"type": "object"}}, ["receipt"]),
 }

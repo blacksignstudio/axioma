@@ -8,8 +8,8 @@
 <h1 align="center">Know which decisions still hold.</h1>
 
 <p align="center">
-  <a href="https://github.com/blacksignstudio/axioma/releases/download/v25.0/AXIOMA-25.0.html">Browser version</a> ·
-  <a href="https://github.com/blacksignstudio/axioma/releases/download/v25.0/axioma-25.0.zip">Download</a> ·
+  <a href="https://github.com/blacksignstudio/axioma/releases/download/v25.0.1/AXIOMA-25.0.1.html">Browser version</a> ·
+  <a href="https://github.com/blacksignstudio/axioma/releases/download/v25.0.1/axioma-25.0.1.zip">Download</a> ·
   <a href="API.md">Developer guide</a> ·
   <a href="https://blacksign.studio/en/lab/axioma/">Project page</a>
 </p>
@@ -29,22 +29,34 @@ It runs on your own computer, with no account and no dependencies. Call it from 
 
 ## Quick start
 
-You need Python 3.11 or newer. [Download the ZIP](https://github.com/blacksignstudio/axioma/releases/download/v25.0/axioma-25.0.zip) and run it without unpacking:
+For the browser, [download AXIOMA-25.0.1.html](https://github.com/blacksignstudio/axioma/releases/download/v25.0.1/AXIOMA-25.0.1.html) and open the saved file. Select **Open the example** to step through a handover or **Check your decision** to enter your own facts.
+
+For the command line, [download the ZIP](https://github.com/blacksignstudio/axioma/releases/download/v25.0.1/axioma-25.0.1.zip). Open a terminal in the download folder and run this command with Python 3.11 or newer. Leave the ZIP packed.
 
 ```sh
-python axioma-25.0.zip review --example --at 3
+python axioma-25.0.1.zip review --example --at 3
 ```
 
-On macOS and Linux the command may be `python3`. To see the same example in a browser, open `AXIOMA-25.0.html`. The page is a single file and works offline.
+Look for `"status": "conflict"` near the top. The manager and the deployment log disagree. Change `--at 3` to `--at 5` to see which question is still open. On macOS and Linux the command may be `python3`.
 
 | Command | What it does |
 | --- | --- |
-| `python axioma-25.0.zip types` | Lists the eight decision types |
-| `python axioma-25.0.zip context "The service has a new owner. Can they release it without my approval?"` | Finds the decision type for a question |
-| `python axioma-25.0.zip review < request.json` | Checks your own record |
-| `python axioma-25.0.zip search "change a rule"` | Searches the library |
-| `python axioma-25.0.zip audit` | Checks every text, link and hash |
-| `python axioma-25.0.zip mcp` | Starts the MCP server |
+| `python axioma-25.0.1.zip types` | Lists the eight decision types |
+| `python axioma-25.0.1.zip context "The service has a new owner. Can they release it without my approval?"` | Finds the decision type for a question |
+| `python axioma-25.0.1.zip review --example --at 5` | Checks the record after the temporary policy expires |
+| `python axioma-25.0.1.zip search "change a rule"` | Searches the library |
+| `python axioma-25.0.1.zip audit` | Checks every text, link and hash |
+| `python axioma-25.0.1.zip mcp` | Starts the MCP server |
+
+### Check your own record
+
+In the browser, choose **Save request.json** before closing the tab. Each tab keeps one record per decision type until you reload it. Choose **New record in a new tab** to start a second one.
+
+You can also save the [example record](https://raw.githubusercontent.com/blacksignstudio/axioma/v25.0.1/examples/review.json) as `request.json`. Keep it beside the ZIP and edit your copy using the [record format](API.md#the-record). Run this command in the same folder in PowerShell, Command Prompt or a Unix shell.
+
+```sh
+python axioma-25.0.1.zip review --input request.json
+```
 
 ## Example: a service changes owner
 
@@ -73,7 +85,7 @@ At step 3 the manager (B) and the CI log (C) disagree. This is the part of the r
 }
 ```
 
-`branches` shows the result of each answer. `without` shows what happens if you take one entry out. Here either entry changes the result, so this is the question to settle before the next release.
+`branches` shows the result of each answer. `without` shows what would change if one entry had never been recorded. Here either entry changes the result, so this is the question to settle before the next release.
 
 At step 5 the replaced entries do not come back. AXIOMA asks for current evidence.
 
@@ -115,7 +127,7 @@ An entry can have an end date, and a newer entry can replace older ones. Repeati
 
 ## Use it in your application
 
-Unpack the ZIP and start in the folder that contains `manifest.json`.
+Unpack the ZIP and open the folder that contains `manifest.json`. Save the Python example as `first.py` or the JavaScript example as `first.mjs` there. Run `python first.py` or `node first.mjs`.
 
 **Python**
 
@@ -148,12 +160,14 @@ console.log(report.question);  // Does the work still depend on the former owner
 
 **MCP client**
 
+Replace the ZIP path with its absolute path on your machine. On Windows, use forward slashes after the drive letter so the path stays valid JSON.
+
 ```json
 {
   "mcpServers": {
     "axioma": {
       "command": "python",
-      "args": ["-B", "/path/to/axioma-25.0.zip", "mcp"]
+      "args": ["-B", "/path/to/axioma-25.0.1.zip", "mcp"]
     }
   }
 }
@@ -167,7 +181,7 @@ console.log(report.question);  // Does the work still depend on the former owner
 | [Guide for agents](AGENTS.md) | How an agent should read a report |
 | [Decision types](routes/README.md) | The two checks of each type and the passages behind them |
 | [Library](corpus/README.md) | 438 texts in 29 modules, [115 linked pairs](corpus/pairs.md) and [26 Keys](silentium/README.md) |
-| [entry.json](entry.json) | Machine-readable entry point with the address and hash of every file |
+| [entry.json](entry.json) | Version and links to the graph, catalog and [file hashes](manifest.json) |
 
 ## Repository layout
 
@@ -199,14 +213,14 @@ The tests cover every combination of answers for all eight types, the quotations
 
 ## What comes next
 
-Version 25.0 checks one decision at a time. The next step is a whole task. Work should be able to stop halfway, move to another machine and continue, with every earlier decision still explained. The [project page](https://blacksign.studio/en/lab/axioma/) describes how we test this.
+Version 25.0.1 checks one decision at a time. The next step is a whole task. Work should be able to stop halfway, move to another machine and continue, with every earlier decision still explained. The [project page](https://blacksign.studio/en/lab/axioma/) describes how we test this.
 
 ## Check the download
 
-Compare the SHA-256 of the files with [SHA256SUMS](https://github.com/blacksignstudio/axioma/releases/download/v25.0/SHA256SUMS).
+Save [SHA256SUMS](https://github.com/blacksignstudio/axioma/releases/download/v25.0.1/SHA256SUMS) beside your download. In PowerShell, compare the hash with the line for the same filename. For the browser download, use `Get-FileHash AXIOMA-25.0.1.html`.
 
 ```powershell
-Get-FileHash axioma-25.0.zip   # Windows
+Get-FileHash axioma-25.0.1.zip   # Windows
 ```
 
 ```sh

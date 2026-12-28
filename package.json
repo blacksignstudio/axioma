@@ -1,6 +1,6 @@
 {
   "name": "axioma",
-  "version": "25.0.0",
+  "version": "25.0.1",
   "private": true,
   "description": "Checks a decision against a dated record of facts and shows what the decision depends on",
   "homepage": "https://blacksign.studio/en/lab/axioma/",

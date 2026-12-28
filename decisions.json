@@ -8,6 +8,10 @@
       "name": "Evidence",
       "example": "Two reports give different numbers. Which one should we rely on?",
       "focus": "which source to rely on",
+      "contrast": [
+        "conflicting report*|conflicting account*|inconsistent report*|contradictory report*|different figures",
+        "which source*|which report*|which version*|which figure*|which number*|can we trust|should we trust"
+      ],
       "note": "Compare the sources before you change the record.",
       "question": "What independent record or repeated measurement supports the version you want to use?",
       "basis": "Is there a dated source for this version that someone else can check?",
@@ -55,7 +59,7 @@
         "proportion*|excessive force|least invasive|too far|sanction*|ban|banning|banned|punish*|intervene*|intervention|oversight|supervis*|enforce*|monitoring|control over|power over|limit access|how much pressure|unnecessary force|overreact*"
       ],
       "facets": [
-        "share*|forward*|publish*|send*|post*|upload*|view*|copy|copies|edit*|remove*|delete*|use|open*|read*|release*|restrict*|hide|keep*|close*|show*|access*|stop*",
+        "share*|forward*|publish*|send*|post*|upload*|view*|see the file*|see our file*|see my file*|see their file*|see your file*|see the data|see our data|see my data|see their data|see your data|copy|copies|edit*|remove*|delete*|use|open*|read*|release*|restrict*|hide|keep*|close*|show*|access*|stop*",
         "someone else*|someone*|file*|note*|colleague*|record*|personal|public|authorised|authoriz*|data|message*|password*|director*|admin*|manager*|limit*|request*|scope|boundary|boundaries|only|temporar*|emergency"
       ],
       "highlight": "private|consent*|expose*|publish*|share*|access*|disclos*|permission*|confidential*|visibility",
@@ -107,7 +111,7 @@
         "tone|style|retain*|preserv*|write*|line*|sound*|imagery|voice*|keep*|say*|saying|distinct*|my|lose*|lost"
       ],
       "signals": [
-        "myself|own voice|my voice|his voice|her voice|our voice|their voice|author s voice|narrator*|sound* like|doesn't sound|no longer sound*|recognis*|recogniz*|authentic*|identity|true to|integrity|lose myself|lost myself|alien*|my own|not mine|who i am|feel* like me|not me|genuine*|imitat*|my style|our style|my tone|voice|distinctive*|individuality|character of|personal style|still us|still our|on brand|off brand|brand voice|our tone|what we meant|what i meant|original intent|original goal*|original purpose|original idea|our mission|set out to|our own problem|product vision|lost sight of|mission drift",
+        "myself|own voice|my voice|his voice|her voice|our voice|their voice|author s voice|narrator*|sound* like|doesn't sound|no longer sound*|recognis*|recogniz*|authentic*|identity|true to|integrity|lose myself|lost myself|alien*|my own|not mine|who i am|feel* like me|feel* like us|not me|genuine*|imitat*|my style|our style|my tone|voice|distinctive*|individuality|character of|personal style|still us|still our|on brand|off brand|brand voice|our tone|what we meant|what i meant|original intent|original goal*|original purpose|original idea|our mission|set out to|our own problem|product vision|lost sight of|mission drift",
         "motive*|motivat*|intention*|my values|applause|praise|admiration|impress*|status symbol|expectations|seeking approval|win approval|crave approval|earn approval|gain approval|if no one knew|if nobody knew|if no one saw|if nobody saw|if no one heard|if nobody heard|if nobody ever|if no one ever|if nobody were watching|for the applause|self worth|people pleasing|for myself|someone else's dream|my purpose|vanity|ego|my desire|prove myself|what i want|really want|own reasons|i want|my true|i value|expect of me|external pressure|whose ambition*|what do i want|doing it for|doing this for|doing this to|what matters to me|matters to me|why do i|whose dream|for the audience|whose idea|to please|good enough for|family pressure|my family expects|other people expect|fear of disappointing|feel like my|true to myself|true to me|recognise myself|recognize myself|whose words|change who i am|wanted for me|creative control|creative freedom|writing style|narrative style|cadence|tone of voice|character* voice|personal ambition|my ambition|my heart|motivation|writing in|original tone|write a poem|stanza*|poetic|narrat*|impersonal|generic|sound less|still mine|i really want|honest with myself|what drives|my own decision|my choice|myself or|imitating|performing for|inner voice|image of|approve of me|fit in|peer pressure|pretend*|chasing status|why are we doing|why are we building|why are we still|why do we do|why did we start|real reason*|prestige|fashionable|to look good|copying a competitor|copy our competitor*|for investors|investor* expect*"
       ],
       "facets": [
@@ -135,7 +139,7 @@
         "done|still|remain*|open|pending|can t|customer*|client*|recipient*|outstanding*|left|blocked|didn t|failed|produce*|receive*|use*|actual*"
       ],
       "signals": [
-        "priorit*|triage|competing deadline*|limited capacity|must wait|where to start|which should|finish one|what comes next|which to do|simultaneous*|run late|defer*|outstanding task*|cutoff|due today|due tomorrow|by noon|by midnight|one slot|one place left|short on time|not time|only enough|postpon*|both due|single slot|torn between|competing requests|scarce resource*|allocate*|competing commitment*|miss a promise|do first|first priority|comes first|goes first|choose between|which one first|which first|can't do both|cannot do both|afford both|afford one|pay for one|room for one|can fund one|can fund only|only one|one of two|not enough time|out of time|limited time|limited budget|time left|time for one|enough time|time to finish|two promise*|two tasks|overcommitt*|tradeoff*|postpone*|which task*|decide between|which promise*|time runs out|conflicting demands|fix first|fix before|ship first|build first|before the release|before launch|before we launch|backlog*|cut scope|reduce scope|must have|nice to have|which feature*|which bug*|which project*|budget for one|top priority",
+        "priorit*|triage|competing deadline*|limited capacity|must wait|where to start|which should|finish one|what comes next|which to do|simultaneous*|run late|defer*|outstanding task*|cutoff|due today|due tomorrow|by noon|by midnight|one slot|same slot|same time slot|double booked|only serve one|one place left|short on time|not time|only enough|postpon*|both due|single slot|torn between|competing requests|scarce resource*|allocate*|competing commitment*|miss a promise|do first|first priority|comes first|goes first|choose between|which one first|which first|can't do both|cannot do both|afford both|afford one|pay for one|room for one|can fund one|can fund only|only one|one of two|not enough time|out of time|limited time|limited budget|time left|time for one|enough time|time to finish|two promise*|two tasks|overcommitt*|tradeoff*|postpone*|which task*|decide between|which promise*|time runs out|conflicting demands|fix first|fix before|ship first|build first|before the release|before launch|before we launch|backlog*|cut scope|reduce scope|must have|nice to have|which feature*|which bug*|which project*|budget for one|top priority",
         "complet*|finished|finish*|deliver*|deadline*|undelivered|unfinish*|handed in|hand in|follow through|close out|is it done|call it done|done yet|count* as done|definition of done|closure|close the task|mark* done|ready to ship|recipient*|usable|unusable|received confirmation|reached them|reopen*|pending task*|outstanding work|fulfilled|fulfil*|unfinished business|kept my promise|delivered|late delivery|overdue|confirm receipt|acceptance criteria|mark complete|finished product|final result|final status|remains to be done|still needed|what remains|outstanding items|final check|received it|proof of receipt|reached the|what counts|signing off|actually works|truly done|ready to use|left to do|finish line|outstanding obligation|shipping|arrived|arrive* safely|promised result|commitments|which should wait|acceptance test*|go live|gone live|call it complete|must be ready"
       ],
       "facets": [
@@ -182,6 +186,10 @@
       "name": "Rules and processes",
       "example": "Our approval process slows every release and people work around it. Should the rule change?",
       "focus": "whether the rule still works",
+      "contrast": [
+        "rule*|procedure*|policy|process*|requirement*",
+        "caus* delay*|creat* delay*|slows|slow* down|caus* a bottleneck|hold* up|drop the rule*|retire the rule*|retire this rule*|scrap the rule*"
+      ],
       "note": "Judge the rule by the result people actually get.",
       "question": "What does the workaround achieve that the current rule does not?",
       "basis": "Does the rule give the people who rely on it the result it was meant to give?",

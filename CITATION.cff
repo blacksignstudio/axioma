@@ -3,7 +3,7 @@ message: "Cite AXIOMA with its version. For a quotation, add the unit ID, byte r
 type: software
 title: "AXIOMA"
 abstract: "Checks a decision against a dated record of facts and shows what the decision depends on."
-version: "25.0"
+version: "25.0.1"
 authors:
   - name: "AXIOMA project"
 repository-code: "https://github.com/blacksignstudio/axioma"

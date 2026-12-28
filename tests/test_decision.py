@@ -8,7 +8,7 @@ import unittest
 from axioma import Axioma
 
 # SHA-256 of the six example reports as sorted JSON. The JavaScript tests expect the same value.
-REPORTS = "39ebb480696c23c56617acf1cbdbe33c7f615b1577fb45dff55f9ac217ca19f3"
+REPORTS = "3a44890bc4c0aecfe9eab001073c2b92c9814f749f3e3b4ea071530fbdaca4be"
 
 
 class Decision(unittest.TestCase):
@@ -43,7 +43,30 @@ class Decision(unittest.TestCase):
             self.assertFalse(result["authorized"])
 
     def test_words_in_a_text(self):
-        self.assertEqual(self.lib.context("former measure memory")["reason"], "passage_overlap")
+        hit = self.lib.context("former measure memory")
+        self.assertEqual((hit["status"], hit["reason"]), ("abstain", "passage_overlap"))
+        self.assertTrue(hit["passages"])
+        self.assertEqual(hit["options"], [])
+        self.assertIsNone(hit["question"])
+
+    def test_decision_routing_in_context(self):
+        examples = (
+            ("I handed payroll over in March. Why does each payment still need my signature?", "Handover"),
+            ("We handed invoice checks off to Sam. Why do they still require my approval?", "Handover"),
+            ("May a supplier still see our files once the contract ends?", "Access and approval"),
+            ("Two clients booked the same slot. We can only serve one. Who gets it?", "Priorities and delivery"),
+            ("A customer sent two conflicting reports. Which source should we trust?", "Evidence"),
+            ("The weekly sign-off rule now causes delays. Should we drop it?", "Rules and processes"),
+            ("The site looks good, but it no longer feels like us. Is this a good redesign?", "Intent"),
+        )
+        for query, name in examples:
+            with self.subTest(query=query):
+                result = self.lib.context(query)
+                self.assertEqual(result["status"], "match")
+                self.assertEqual(result["options"][0]["name"], name)
+        for q in ("I handed the order to a courier. Is the work still pending?",
+                  "My signature is on a receipt. May I share a private file?"):
+            self.assertNotIn("Handover", [o["name"] for o in self.lib.context(q)["options"]])
 
     def test_title_and_control(self):
         """A new title alone is not a handover question. The work must still depend on someone else."""

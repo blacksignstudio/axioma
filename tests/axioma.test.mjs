@@ -12,7 +12,7 @@ const example = JSON.parse(await readFile(new URL("../examples/review.json", imp
 const query = "former measure memory";
 const pair = "crossing/bridge-correction-and-version-memory";
 // SHA-256 of the six example reports as sorted JSON. The Python tests expect the same value.
-const REPORTS = "39ebb480696c23c56617acf1cbdbe33c7f615b1577fb45dff55f9ac217ca19f3";
+const REPORTS = "3a44890bc4c0aecfe9eab001073c2b92c9814f749f3e3b4ea071530fbdaca4be";
 
 test("Every decision type and linked pair opens", async () => {
   for (const [id, spec] of Object.entries(lib.decisions.routes)) {
@@ -67,13 +67,26 @@ test("A question may fit two types or none", async () => {
 });
 
 test("Search returns the same passage as the pair", async () => {
-  const {passages: [hit]} = await lib.context(query, 1);
+  const result = await lib.context(query, 1);
+  assert.equal(result.status, "abstain");
+  assert.equal(result.reason, "passage_overlap");
+  assert.deepEqual(result.options, []);
+  assert.equal(result.question, null);
+  const {passages: [hit]} = result;
   assert.equal(hit.id, pair);
   assert.equal(lib.search(query, 1)[0].id, hit.silentium.unit);
   assert.equal(hit.silentium.sha256, "d365a2cf9bebd2285b7981ecedb86a8d7066a55497edf6b1db3bbd2cd69a608d");
   assert.equal(hit.caution.unit, "silentium/key-25/shadow/words");
   assert.deepEqual(lib.search("zzzzxyyyqqq"), []);
   assert.throws(() => lib.search("?", 3));
+});
+
+test("A handover and a delivery can use the same verb", async () => {
+  const result = await lib.context("I handed payroll over in March. Why does each payment still need my signature?");
+  assert.equal(result.status, "match");
+  assert.equal(result.options[0].route, example.route);
+  const delivery = await lib.context("I handed the order to a courier. Is the work still pending?");
+  assert(!delivery.options.some(o => o.route === example.route));
 });
 
 test("An edited quotation is refused", async () => {

@@ -6,9 +6,10 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 
-from axioma import Axioma, ROOT
+from axioma import Axioma, ROOT, VERSION
 
 GUIDES = ("README.md", "API.md")
 
@@ -63,12 +64,35 @@ class Documentation(unittest.TestCase):
         lines = [line for block in blocks(self.pages["API.md"], "sh") for line in block.splitlines()
                  if line.startswith(prefix)]
         self.assertGreater(len(lines), 5)
-        for line in lines + [line.replace("axioma-25.0.zip", "-m axioma") for line in
-                             re.findall(r"^\| `(python axioma-25\.0\.zip (?!mcp|review <).+?)` \|", self.pages["README.md"], re.M)]:
+        bundle = f"axioma-{VERSION}.zip"
+        page = self.pages["README.md"]
+        table = re.findall(r"^\| `(python " + re.escape(bundle) + r" (?!mcp).+?)` \|", page, re.M)
+        self.assertGreaterEqual(len(table), 5)
+        examples = [line for block in blocks(page, "sh") for line in block.splitlines()
+                    if line.startswith("python " + bundle)]
+        self.assertIn(f"python {bundle} review --input request.json", examples)
+        for line in lines + [s.replace(bundle, "-m axioma").replace("request.json", "examples/review.json")
+                             for s in table + examples]:
             words = [a or b for a, b in re.findall(r'"([^"]+)"|(\S+)', line)][1:]
             done = subprocess.run([sys.executable, "-B", *words], cwd=ROOT, capture_output=True, timeout=60)
             self.assertEqual(done.returncode, 0, line + done.stderr.decode())
             self.assertTrue(json.loads(done.stdout), line)
+
+    def test_record_file_or_stdin(self):
+        data = json.dumps(self.case, ensure_ascii=False).encode()
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "my record.json")
+            with open(path, "wb") as stream:
+                stream.write(b"\xef\xbb\xbf" + data)
+            def invoke(*args):
+                return subprocess.run([sys.executable, "-B", "-m", "axioma", "review", *args],
+                                      cwd=ROOT, input=data, capture_output=True, timeout=30)
+            piped, named = invoke(), invoke("--input", path)
+            self.assertEqual(piped.returncode, 0)
+            self.assertEqual(named.returncode, 0, named.stderr)
+            self.assertEqual(piped.stdout, named.stdout)
+            self.assertEqual(json.loads(invoke("--input", path, "--at", "5").stdout)["status"], "ask")
+            self.assertNotEqual(invoke("--input", path, "--example").returncode, 0)
 
     def test_example_scripts(self):
         for name in ("examples/review.py", "examples/client.py"):

@@ -1,5 +1,5 @@
-// AXIOMA 25.0. One implementation for browsers and Node.js. Ranges count UTF-8 bytes.
-export const version = "25.0";
+// AXIOMA 25.0.1. One implementation for browsers and Node.js. Ranges count UTF-8 bytes.
+export const version = "25.0.1";
 export const base = "https://raw.githubusercontent.com/blacksignstudio/axioma/v" + version + "/";
 const encoder = new TextEncoder();
 const decoder = new TextDecoder("utf-8", {fatal: true});
@@ -46,7 +46,9 @@ function rank(lib,query) {
     const pattern = matchGroups(spec.pattern), joint = new Set(pattern).size===2;
     const contrast = [];
     if (spec.contrast) {
-      const [role,gate] = spec.contrast, first = occurrence(role,normal);
+      const [role,gate] = spec.contrast;
+      const first = occurrence(role,normal) || (route==="route/delegation-and-continuation" &&
+        /\bhand(?:s|ed|ing)?(?: [a-z0-9]+){1,4} (?:over|off)\b/.exec(normal));
       if (first) {
         const other = match(gate,normal.slice(0, first.index)+" / "+normal.slice(first.index+first[0].length));
         if (other) { contrast.push(first[0],other); contrasts.add(route); }
@@ -73,7 +75,7 @@ function rank(lib,query) {
     });
   });
   const question=query.includes("?") || rules.interrogatives.split(" ").includes(normal.split(" ")[0]);
-  if (!options.length) return exact.length && !question ? ["match","passage_overlap",[],exact,null] :
+  if (!options.length) return exact.length && !question ? ["abstain","passage_overlap",[],exact,null] :
     ["abstain","insufficient_support",[],[],null];
   const leader=options[0], split=options.length===2 && (leader.score-options[1].score<=1 ||
     (options[1].score>=7 && leader.score-options[1].score<=4));

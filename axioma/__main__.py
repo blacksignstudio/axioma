@@ -12,7 +12,9 @@ def run():
     cli.add_argument("--version", action="version", version=VERSION)
     commands = cli.add_subparsers(dest="action", required=True)
     review = commands.add_parser("review", help="Check a decision. Reads a JSON request from standard input")
-    review.add_argument("--example", action="store_true", help="Use the included record of a service handover")
+    source = review.add_mutually_exclusive_group()
+    source.add_argument("--example", action="store_true", help="Use the included record of a service handover")
+    source.add_argument("--input", type=Path, metavar="FILE", help="Read the JSON record from a file instead of stdin")
     review.add_argument("--at", type=int, help="Show the report at this step")
     p = commands.add_parser("context", help="Match a question to a decision type")
     p.add_argument("query")
@@ -56,7 +58,14 @@ def run():
     elif action == "types":
         result = {uid: {"name": t["name"], "example": t["example"]} for uid, t in axioma.decisions["routes"].items()}
     elif action == "review":
-        request = json.loads(axioma.files["examples/review.json"]) if args["example"] else json.load(sys.stdin.buffer)
+        if args["example"]:
+            request = json.loads(axioma.files["examples/review.json"])
+        elif args["input"] is not None:
+            request = json.loads(args["input"].read_bytes())
+        else:
+            request = json.load(sys.stdin.buffer)
+        if not isinstance(request, dict):
+            raise ValueError("Expected a JSON object with route, observations and at")
         if args["at"] is not None:
             request["at"] = args["at"]
         result = axioma.review(**request)
